@@ -25,6 +25,7 @@
             return to_js({i : i * i * i for i in range(10)})
         `);
       }
+
       loadPythonCode();
 
       async function doSomething() {
@@ -36,6 +37,7 @@
         map = pyodide.runPython("create_js_map")();
         console.log("Map from create_js_map(): ", map);
       }
+
       doSomething();
     </script>
   </body>

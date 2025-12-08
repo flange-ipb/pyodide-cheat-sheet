@@ -26,6 +26,7 @@
             obj.log(obj.data)
         `);
       }
+
       loadPythonCode();
 
       async function doSomething() {
@@ -42,6 +43,7 @@
         };
         pyodide.runPython("call_function")(obj);
       }
+
       doSomething();
     </script>
   </body>

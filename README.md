@@ -37,6 +37,7 @@ HTML:
         // logs "Hello World!" on the browser console
         pyodide.runPython("print('Hello World!')");
       }
+
       helloWorld();
     </script>
   </body>
@@ -67,8 +68,6 @@ def greeting(name="unknown person"):
 
 JavaScript:
 ```javascript
-const pyodidePromise = startPyodide();
-
 async function startPyodide() {
   const pyodide = await loadPyodide();
   await loadPyModule("module1.py", pyodide);
@@ -81,11 +80,14 @@ async function loadPyModule(name, pyodide) {
   return pyodide.runPythonAsync(code);
 }
 
+const pyodidePromise = startPyodide();
+
 async function greet() {
   const greetingFunction = (await pyodidePromise).runPython("greeting");
   greetingFunction("John Doe");
   greetingFunction();
 }
+
 greet();
 ```
 
@@ -125,8 +127,6 @@ def serialize_graph():
 
 JavaScript:
 ```javascript
-const pyodidePromise = startPyodide();
-
 async function startPyodide() {
   const pyodide = await loadPyodide();
 
@@ -144,11 +144,14 @@ async function loadPyModule(name, pyodide) {
   return pyodide.runPythonAsync(code);
 }
 
+const pyodidePromise = startPyodide();
+
 async function doSomething() {
   (await pyodidePromise).runPython("calc_det")();
   graphInTurtleFormat = (await pyodidePromise).runPython("serialize_graph")();
   console.log(graphInTurtleFormat);
 }
+
 doSomething();
 ```
 
@@ -201,6 +204,19 @@ Full example:
 * mutable types: see [explicit conversion of proxies](https://pyodide.org/en/stable/usage/type-conversions.html#type-translations-jsproxy-to-py)
 
 #### Example for passing mutable JavaScript types
+Python:
+```python
+def change_array(s: str, i: int, array: list):
+  print(f"{s=} {i=} {array=}")
+
+  array[2] = i
+  array.append(s)
+
+
+def call_function(obj):
+  obj.log(obj.data)
+```
+
 JavaScript:
 ```javascript
 async function doSomething() {
@@ -217,20 +233,8 @@ async function doSomething() {
   };
   pyodide.runPython("call_function")(obj);
 }
+
 doSomething();
-```
-
-Python:
-```python
-def change_array(s: str, i: int, array: list):
-  print(f"{s=} {i=} {array=}")
-
-  array[2] = i
-  array.append(s)
-
-
-def call_function(obj):
-  obj.log(obj.data)
 ```
 
 Full example:
@@ -273,6 +277,7 @@ async function run() {
 
   (await pyodidePromise).runPython("do_something")(changeArray, callFunction);
 }
+
 run();
 ```
 
@@ -281,18 +286,6 @@ Full example:
 * [live demo](https://flange-ipb.github.io/pyodide-cheat-sheet/python_to_javascript_1.html)
 
 #### Example for explicit conversion (dict to Map)
-JavaScript:
-```javascript
-async function doSomething() {
-  proxy = (await pyodidePromise).runPython("create_py_dict")();
-  console.log("Map from create_py_dict(): ", proxy.toJs());
-
-  map = (await pyodidePromise).runPython("create_js_map")();
-  console.log("Map from create_js_map(): ", map);
-}
-doSomething();
-```
-
 Python:
 ```python
 from pyodide.ffi import to_js
@@ -304,6 +297,19 @@ def create_py_dict():
 
 def create_js_map():
   return to_js({i : i * i * i for i in range(10)})
+```
+
+JavaScript:
+```javascript
+async function doSomething() {
+  proxy = (await pyodidePromise).runPython("create_py_dict")();
+  console.log("Map from create_py_dict(): ", proxy.toJs());
+
+  map = (await pyodidePromise).runPython("create_js_map")();
+  console.log("Map from create_js_map(): ", map);
+}
+
+doSomething();
 ```
 
 Full example:
@@ -382,7 +388,6 @@ async function downloadFile() {
   URL.revokeObjectURL(a.href);
   document.body.removeChild(a);
 }
-downloadFile();
 ```
 
 Full example:
@@ -403,6 +408,7 @@ JavaScript:
 async function plot() {
   (await pyodidePromise).runPython("plot")("plotTarget");
 }
+
 plot();
 ```
 
@@ -447,6 +453,7 @@ JavaScript:
 async function plot() {
   (await pyodidePromise).runPython("plot")("plotTarget");
 }
+
 plot();
 ```
 

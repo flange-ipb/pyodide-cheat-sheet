@@ -29,6 +29,7 @@
             call_function_fn(obj)
         `);
       }
+
       loadPythonCode();
 
       async function run() {
@@ -45,6 +46,7 @@
 
         (await pyodidePromise).runPython("do_something")(changeArray, callFunction);
       }
+
       run();
     </script>
   </body>
