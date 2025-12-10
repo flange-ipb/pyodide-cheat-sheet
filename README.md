@@ -430,7 +430,7 @@ def plot(target):
   plt.close()  # don't plot the same thing the next time show() is called
 ```
 
-Full example (vanilla matplotlib and Seaborn):
+Full example (vanilla matplotlib and seaborn):
 * [source code](docs/plotting_with_matplotlib_and_seaborn.html)
 * [live demo](https://flange-ipb.github.io/pyodide-cheat-sheet/plotting_with_matplotlib_and_seaborn.html)
 
