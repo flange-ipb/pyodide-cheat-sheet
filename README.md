@@ -1,3 +1,5 @@
+
+
 # pyodide-cheat-sheet
 A collection of useful code snippets for application development with [Pyodide](https://pyodide.org).
 
@@ -350,7 +352,7 @@ Python:
 ```python
 def print_file(file_name):
   with open(file_name, "r") as f:
-    print(f"Reading from {file_name}")
+    print(f"Reading from file {file_name}")
     while line := f.readline():
       print(line)
 ```
